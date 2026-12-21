@@ -1,84 +1,84 @@
-// Mengimpor kelas Scanner agar program dapat membaca input angka dari pengguna melalui terminal
+// Pakai Scanner supaya program bisa baca input jumlah pesanan dari keyboard
 import java.util.Scanner;
 
-// Mendefinisikan kelas utama Soal1 sebagai wadah program kasir Warung Kopi Bu Sari
+// Class utama untuk program kasir sederhana Warung Kopi Bu Sari
 public class Soal1 {
-    // Menetapkan harga satuan satu gelas kopi agar mudah diubah di satu tempat jika terjadi perubahan harga
+    // Simpan harga segelas kopi di sini biar gampang diubah kalau nanti harganya ganti
     private static final int HARGA_KOPI = 5000;
-    // Menetapkan harga satuan satu gelas teh agar perhitungan konsisten dan tidak memakai angka ajaib
+    // Simpan harga segelas teh supaya perhitungannya rapi dan nggak pakai angka mentah
     private static final int HARGA_TEH = 3000;
-    // Menetapkan batas minimal total belanja untuk memperoleh potongan harga sebesar sepuluh persen
+    // Batas minimal total belanja supaya pembeli bisa dapat potongan harga
     private static final int BATAS_DISKON = 50000;
-    // Menetapkan persentase diskon yang diberikan ketika total harga memenuhi syarat minimal
+    // Besar persen diskon yang dikasih kalau total belanja memenuhi syarat
     private static final int PERSEN_DISKON = 10;
 
-    // Menyediakan method pembantu untuk membaca jumlah gelas yang valid agar program tidak error saat input salah
+    // Method bantu buat minta input jumlah gelas sampai valid dan nggak minus
     private static int bacaJumlahNonNegatif(Scanner input, String label) {
-        // Mengulang permintaan input selama pengguna belum memasukkan bilangan bulat yang bernilai nol atau lebih
+        // Ulang terus sampai user memasukkan angka bulat yang benar (0 atau lebih)
         while (true) {
-            // Menampilkan label input tanpa baris baru agar angka yang diketik pengguna sejajar dengan pertanyaan
+            // Cetak label pertanyaan tanpa pindah baris biar input user sejajar di sampingnya
             System.out.print(label);
-            // Memeriksa apakah masukan berikutnya berupa bilangan bulat agar tidak terjadi InputMismatchException
+            // Cek dulu apakah inputnya angka bulat supaya program nggak error kalau user salah ketik huruf
             if (!input.hasNextInt()) {
-                // Memberi tahu pengguna bahwa masukan harus berupa angka bulat agar mereka dapat memperbaikinya
+                // Kasih tahu user kalau input harus berupa angka bulat biar bisa diperbaiki
                 System.out.println("Input tidak valid. Masukkan bilangan bulat (>= 0).");
-                // Membuang token masukan yang salah dari buffer Scanner agar perulangan tidak membaca input yang sama terus-menerus
+                // Buang input yang salah dari Scanner supaya loop nggak baca tulisan yang sama terus
                 input.next();
-                // Melanjutkan ke iterasi berikutnya untuk meminta masukan ulang dari pengguna
+                // Lompat ke ulangan berikutnya untuk minta input lagi
                 continue;
             }
-            // Membaca bilangan bulat dari pengguna setelah dipastikan format angkanya valid
+            // Ambil angka bulat yang sudah dipastikan aman dibaca
             int jumlah = input.nextInt();
-            // Memastikan jumlah gelas tidak bernilai negatif karena pembelian barang tidak mungkin kurang dari nol
+            // Cek jangan sampai jumlah pesanan minus karena orang nggak mungkin beli gelas negatif
             if (jumlah < 0) {
-                // Menampilkan peringatan bahwa jumlah pesanan minimal nol agar perhitungan tetap masuk akal
+                // Ingatkan user buat masukin angka 0 atau lebih
                 System.out.println("Jumlah tidak boleh negatif. Masukkan angka >= 0.");
-                // Mengulang permintaan input karena angka yang dimasukkan bernilai negatif
+                // Ulangi input karena angkanya masih minus
                 continue;
             }
-            // Mengembalikan jumlah gelas yang sudah tervalidasi ke pemanggil method
+            // Kirim balik jumlah gelas yang sudah valid ke pemanggil
             return jumlah;
         }
     }
 
-    // Menyediakan method untuk menghitung nominal diskon berdasarkan aturan minimal belanja Warung Kopi Bu Sari
+    // Method untuk hitung berapa potongan diskon berdasarkan total belanja
     private static int hitungDiskon(int totalHarga) {
-        // Memeriksa apakah total harga mencapai atau melebihi batas minimal Rp50.000 untuk mendapatkan diskon
+        // Kalau total belanja udah nyampe Rp50.000 atau lebih, kasih diskon 10%
         if (totalHarga >= BATAS_DISKON) {
-            // Mengembalikan potongan sebesar 10 persen dari total harga sebagai hak diskon pembeli
+            // Hitung nominal potongan 10% dari total harga
             return totalHarga * PERSEN_DISKON / 100;
-        // Menangani kondisi ketika total belanja kurang dari batas minimal sehingga tidak berhak mendapat diskon
+        // Kalau total belanja masih di bawah Rp50.000, nggak ada potongan
         } else {
-            // Mengembalikan nol rupiah karena syarat minimal transaksi untuk diskon belum terpenuhi
+            // Balikin 0 karena belum memenuhi syarat minimal diskon
             return 0;
         }
     }
 
-    // Menjadikan method main sebagai titik awal eksekusi program kasir sederhana
+    // Titik awal program kasir mulai dijalankan
     public static void main(String[] args) {
-        // Membuat objek Scanner yang terhubung ke keyboard untuk menerima jumlah pesanan dari pengguna
+        // Siapkan Scanner untuk baca input dari terminal
         Scanner input = new Scanner(System.in);
 
-        // Meminta dan memvalidasi jumlah kopi yang dibeli pengguna
+        // Minta jumlah kopi yang dibeli dan pastikan inputnya valid
         int jumlahKopi = bacaJumlahNonNegatif(input, "Jumlah kopi : ");
-        // Meminta dan memvalidasi jumlah teh yang dibeli pengguna dengan spasi sejajar format keluaran
+        // Minta jumlah teh yang dibeli dengan spasi sejajar format output
         int jumlahTeh = bacaJumlahNonNegatif(input, "Jumlah teh  : ");
 
-        // Menghitung total harga sebelum diskon dengan menjumlahkan subtotal kopi dan subtotal teh
+        // Hitung total belanja awal dari jumlah kopi dan teh dikali harga masing-masing
         int totalHarga = (jumlahKopi * HARGA_KOPI) + (jumlahTeh * HARGA_TEH);
-        // Menghitung nominal diskon menggunakan method hitungDiskon sesuai aturan minimal Rp50.000
+        // Cek apakah belanjaan dapat diskon atau nggak lewat method hitungDiskon
         int diskon = hitungDiskon(totalHarga);
-        // Mengurangi total harga dengan diskon untuk memperoleh nominal akhir yang harus dibayar pembeli
+        // Kurangi total harga dengan diskon buat dapat uang yang harus dibayar pembeli
         int totalBayar = totalHarga - diskon;
 
-        // Menampilkan total harga sebelum potongan agar pembeli mengetahui nilai asli pesanannya
+        // Tampilkan total harga sebelum dipotong diskon
         System.out.println("Total harga : Rp" + totalHarga);
-        // Menampilkan nominal diskon dengan perataan titik dua yang rapi sesuai contoh keluaran
+        // Tampilkan besar diskon yang didapat pembeli
         System.out.println("Diskon      : Rp" + diskon);
-        // Menampilkan total akhir yang harus dibayar setelah dikurangi diskon
+        // Tampilkan total akhir yang harus dibayar
         System.out.println("Total bayar : Rp" + totalBayar);
 
-        // Menutup objek Scanner setelah seluruh input selesai dibaca untuk membebaskan sumber daya sistem
+        // Tutup Scanner setelah selesai dipakai biar nggak boros resource
         input.close();
     }
 }
