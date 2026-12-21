@@ -1,65 +1,65 @@
-// Mendefinisikan kelas Soal3 untuk menghitung biaya parkir motor kampus milik Pak Joko
+// Class untuk menghitung tarif parkir motor di kampus pakai method terpisah
 public class Soal3 {
-    // Menetapkan tarif dasar untuk satu jam pertama parkir motor
+    // Simpan tarif jam pertama biar gampang disesuaikan kalau tarif parkir berubah
     private static final int TARIF_JAM_PERTAMA = 3000;
-    // Menetapkan tarif tambahan untuk setiap satu jam setelah jam pertama
+    // Simpan tarif per jam setelah jam pertama
     private static final int TARIF_JAM_BERIKUTNYA = 2000;
-    // Menetapkan batas biaya maksimal parkir per hari agar tagihan tidak melebihi ketentuan
+    // Batas maksimal biaya parkir dalam sehari supaya tagihan nggak bablas
     private static final int TARIF_MAKSIMAL = 15000;
 
-    // Menyediakan method hitungBiaya untuk menghitung tarif parkir berdasarkan durasi jam agar dapat dipanggil berulang tanpa duplikasi kode
+    // Method untuk hitung biaya parkir berdasarkan lama jam supaya tinggal dipanggil ulang tanpa copy-paste rumus
     public static int hitungBiaya(int jam) {
-        // Mengantisipasi durasi tidak valid (nol atau negatif) dengan mengembalikan biaya nol rupiah
+        // Kalau jamnya 0 atau minus, anggap belum parkir jadi bayarnya 0
         if (jam <= 0) {
-            // Mengembalikan nol karena motor belum atau tidak terhitung parkir
+            // Langsung balikin 0 rupiah karena durasi parkir nggak valid
             return 0;
         }
 
-        // Menyiapkan variabel biaya awal sebelum memeriksa apakah durasi melebihi satu jam
+        // Siapkan variabel penampung biaya sebelum dicek batas maksimalnya
         int biaya;
-        // Memeriksa apakah motor hanya parkir selama satu jam pertama
+        // Kalau parkirnya cuma 1 jam, cukup kena tarif jam pertama aja
         if (jam == 1) {
-            // Menetapkan biaya sebesar tarif jam pertama tanpa tambahan biaya jam berikutnya
+            // Pakai tarif jam pertama tanpa tambahan biaya jam berikutnya
             biaya = TARIF_JAM_PERTAMA;
-        // Menangani kondisi ketika motor parkir lebih dari satu jam
+        // Kalau lebih dari 1 jam, jam pertama dihitung Rp3.000 dan sisanya Rp2.000 per jam
         } else {
-            // Menghitung tarif jam pertama ditambah sisa jam yang dikalikan tarif jam berikutnya
+            // Hitung tarif jam pertama ditambah sisa jam yang dikalikan tarif jam berikutnya
             biaya = TARIF_JAM_PERTAMA + (jam - 1) * TARIF_JAM_BERIKUTNYA;
         }
 
-        // Memeriksa apakah hasil perhitungan melebihi batas maksimal tarif harian Rp15.000
+        // Cek apakah hasil hitungannya lewat dari batas maksimal Rp15.000 per hari
         if (biaya > TARIF_MAKSIMAL) {
-            // Membatasi biaya agar tidak melampaui tarif maksimal per hari sesuai aturan kampus
+            // Paksa biayanya mentok di Rp15.000 sesuai aturan maksimal parkir harian
             biaya = TARIF_MAKSIMAL;
         }
 
-        // Mengembalikan biaya parkir final kepada pemanggil method
+        // Kembalikan biaya parkir yang sudah final ke pemanggil method
         return biaya;
     }
 
-    // Menjadikan method main sebagai titik awal eksekusi program perhitungan parkir tiga motor
+    // Titik awal program dijalankan untuk menghitung parkir tiga motor
     public static void main(String[] args) {
-        // Menyimpan durasi parkir ketiga motor (1 jam, 4 jam, dan 10 jam) dalam array agar pemrosesan tetap ringkas
+        // Simpan durasi parkir ketiga motor (1 jam, 4 jam, dan 10 jam) di array biar bisa dipanggil lewat loop
         int[] durasiParkir = {1, 4, 10};
-        // Menyiapkan akumulator total pendapatan harian dimulai dari nol rupiah
+        // Siapkan variabel untuk menjumlahkan total pendapatan dari ketiga motor
         int totalPendapatan = 0;
 
-        // Mengulang pemanggilan method hitungBiaya untuk setiap motor tanpa menyalin ulang logika perhitungan
+        // Panggil method hitungBiaya berulang kali untuk tiap motor dengan jam yang berbeda-beda
         for (int i = 0; i < durasiParkir.length; i++) {
-            // Mengambil durasi parkir motor pada urutan saat ini
+            // Ambil lama parkir motor ke-(i+1) dari array
             int jam = durasiParkir[i];
-            // Memanggil method hitungBiaya dengan parameter jam untuk memperoleh biaya parkir motor tersebut
+            // Hitung biaya parkir motor tersebut dengan memanggil method hitungBiaya
             int biayaMotor = hitungBiaya(jam);
-            // Menambahkan biaya parkir motor saat ini ke total pendapatan keseluruhan
+            // Tambahkan biaya motor ini ke total pendapatan Pak Joko
             totalPendapatan += biayaMotor;
 
-            // Membentuk label motor beserta durasi jamnya agar mudah diratakan saat dicetak
+            // Susun teks label motor dan jamnya biar gampang dirapikan kolomnya
             String labelMotor = "Motor " + (i + 1) + " (" + jam + " jam)";
-            // Menampilkan biaya parkir tiap motor dengan perataan kolom sesuai contoh keluaran
+            // Cetak biaya parkir tiap motor dengan jarak titik dua yang sejajar
             System.out.printf("%-16s : Rp%d%n", labelMotor, biayaMotor);
         }
 
-        // Menampilkan total pendapatan dari ketiga motor dengan perataan kolom yang konsisten
+        // Cetak total pendapatan keseluruhan dengan perataan titik dua yang sama
         System.out.printf("%-16s : Rp%d%n", "Total pendapatan", totalPendapatan);
     }
 }
